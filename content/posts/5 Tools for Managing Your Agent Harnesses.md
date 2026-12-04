@@ -1,5 +1,5 @@
 ---
-title: "Herding Coding Agents: 29 Tools, Sorted by the Job They Do"
+title: "Herding Coding Agents: 30 Tools, Sorted by the Job They Do"
 date: 2026-12-04
 draft: false
 tags:
@@ -33,6 +33,7 @@ If you'd rather keep your terminal and add agent awareness to it, these sit wher
 
 - **[cmux](https://cmux.com/)** ([GitHub](https://github.com/manaflow-ai/cmux)): a Ghostty-based Mac terminal built for agents, with a ring around the session that's asking you something and a sidebar showing each one's branch and directory. It's what I use every day.
 - **[Herdr](https://herdr.dev/)**: "an agent multiplexer that runs where your agents run." Real panes, agent state at a glance, and sessions that persist when you detach. `herdr --remote workbox` attaches a local client to a remote session, and narrow screens get a touch-sized switcher, so it works from a phone over SSH. Its pitch against desktop apps: they can't leave the machine with the GUI. *Found via [Hacker News](https://news.ycombinator.com/item?id=48756578).*
+- **[Rex](https://superlogical.com/rex)** ([docs](https://superlogical.com/rex/docs/)): a terminal and a multiplexer in one, built on libghostty. Sessions run on a Rex server, local or remote, so they survive a disconnect and pick up on your Mac, iPhone or iPad. Agents get a CLI (`rex run`, `rex wait`, `rex capture`, `rex send`) to start, watch and type into each other's panes on any host. Programs can mark a tab as working, waiting on you or done, and declare how to resume after a reboot. Config is one Lua file, and it ships an agent skill for Claude Code and Codex.
 - **[workmux](https://github.com/raine/workmux)** ([docs](https://workmux.dev/)): one command makes a git worktree and a matching tmux window with an agent in it. Config copies or symlinks the gitignored files a fresh worktree lacks (`.env`, `node_modules`), runs lifecycle hooks, and shows each agent's status in the window name. It also works with Zellij, kitty and WezTerm.
 - **[RMUX](https://rmux.io/)**: a tmux-compatible multiplexer in Rust, pitched as a terminal automation engine: sessions you can script and inspect.
 - **[zmx](https://zmx.sh/)**: the minimal option. Attach and detach a shell session, keep your terminal's own scrollback, let several clients connect. From the "[You might not need tmux](https://bower.sh/you-might-not-need-tmux)" camp.
