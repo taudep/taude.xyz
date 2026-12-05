@@ -41,6 +41,10 @@ buildExpired = false
     title = "Today I Learned..."
     url = "/til/"
 
+  [[params.pinnedLinks]]
+    title = "Brainflick flashcards"
+    url = "/brainflick/"
+
   [[params.socialIcons]]
     name = "github"
     url = "https://github.com/taudep"
