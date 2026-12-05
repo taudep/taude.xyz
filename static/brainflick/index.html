@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Brainflick</title>
+  <meta name="theme-color" content="#eef0f4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Brainflick">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+
+    <!-- ===== Deck list ===== -->
+    <section id="screen-decks" class="screen">
+      <header class="list-head">
+        <h1 class="title">Decks</h1>
+        <span class="sub" id="decks-sub"></span>
+      </header>
+
+      <div id="deck-error" class="error-box" hidden></div>
+
+      <div class="panel" id="deck-list-panel" hidden>
+        <ul id="deck-list" class="deck-list"></ul>
+      </div>
+      <div class="list-actions" id="list-actions" hidden>
+        <button type="button" class="text-btn" id="btn-refresh">↻ Refresh</button>
+        <button type="button" class="text-btn" id="btn-edit">Edit</button>
+      </div>
+
+      <div class="empty" id="deck-empty" hidden>
+        <p>No decks yet. Add a markdown deck by URL or from a file.</p>
+        <button type="button" class="text-btn accent" id="btn-starter">Try the Go starter deck</button>
+      </div>
+
+      <div class="add">
+        <span class="add-label">＋ Add a deck</span>
+        <form id="add-url-form" class="add-url-form" hidden>
+          <input id="add-url-input" type="url" inputmode="url" placeholder="https://raw.githubusercontent.com/…/deck.md" required>
+          <button type="submit" class="add-btn add-url">Load</button>
+        </form>
+        <div class="add-opts">
+          <button type="button" class="add-btn add-url" id="btn-from-url">From URL</button>
+          <button type="button" class="add-btn add-file" id="btn-from-file">From file</button>
+        </div>
+        <input id="file-input" type="file" hidden>
+      </div>
+    </section>
+
+    <!-- ===== Study session ===== -->
+    <section id="screen-study" class="screen" hidden>
+      <header class="study-head">
+        <div class="sh-left">
+          <button type="button" class="sh-back" id="btn-back" aria-label="Back to decks">‹</button>
+          <span class="sh-deck" id="study-deck"></span>
+        </div>
+        <div class="sh-right">
+          <button type="button" class="order-pill" id="btn-order"></button>
+          <span class="sub" id="study-pos"></span>
+          <span class="due-pill" id="study-due"></span>
+        </div>
+      </header>
+      <div class="progress"><i id="study-progress"></i></div>
+      <div class="feed" id="feed" tabindex="-1"></div>
+    </section>
+
+    <!-- One card in the feed -->
+    <template id="tpl-card">
+      <div class="slide">
+        <div class="flipper">
+          <article class="face face-prompt">
+            <div class="face-label">Prompt</div>
+            <div class="face-q prompt-text"></div>
+            <div class="prompt-visual"></div>
+            <div class="hint" hidden>tap to flip · scroll for next</div>
+          </article>
+          <article class="face face-answer">
+            <div class="face-label">Answer</div>
+            <div class="face-recap answer-recap"></div>
+            <div class="face-a answer-text"></div>
+            <div class="answer-visual"></div>
+            <div class="btns">
+              <button type="button" class="btn btn-no" data-action="didnt">Didn't</button>
+              <button type="button" class="btn btn-got" data-action="got">Got it</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </template>
+
+    <!-- Last page of the feed -->
+    <template id="tpl-session">
+      <div class="slide slide-session">
+        <div class="panel done-panel">
+          <div class="done">
+            <div class="done-badge"></div>
+            <div class="done-title"></div>
+            <div class="sub done-sub"></div>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="stat-n got stat-got"></div><div class="stat-l">got it</div></div>
+            <div class="stat"><div class="stat-n no stat-review"></div><div class="stat-l">to review</div></div>
+            <div class="stat"><div class="stat-n stat-score"></div><div class="stat-l">score</div></div>
+          </div>
+          <button type="button" class="big-btn session-primary"></button>
+          <button type="button" class="big-btn ghost" data-action="back">Back to decks</button>
+        </div>
+      </div>
+    </template>
+
+  </main>
+
+  <script src="parser.js"></script>
+  <script src="study.js"></script>
+  <script src="render.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("sw.js").catch(() => { /* app works without it */ });
+    }
+  </script>
+</body>
+</html>
