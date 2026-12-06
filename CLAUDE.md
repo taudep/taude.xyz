@@ -47,6 +47,12 @@ different sync patterns, don't confuse them:
   organizational folder whose notes still land in `content/posts/` (see
   `SECTION_MAP`'s `ai-drafted:posts` entry) — there is no
   `content/ai-drafted/` section on the Hugo side.
+- The vault's `weekly-roundups/` folder works the same way
+  (`weekly-roundups:posts`): weekly roundups (written by the
+  `last-week-in-review` skill) are ordinary posts tagged `weekly-roundup`
+  and `ai-drafted`, collected at `/tags/weekly-roundup/`. The old
+  `newsletter` section was retired in Dec 2026; `aliases` on each roundup
+  and on `content/tags/weekly-roundup/_index.md` redirect `/newsletter/...`.
 
 **Layout override strategy**: everything under project-level `layouts/`
 shadows a same-path theme file and is a deliberate, targeted override, not

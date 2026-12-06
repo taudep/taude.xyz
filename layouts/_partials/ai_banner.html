@@ -1,6 +1,6 @@
 {{- /* Renders the "Drafted with Claude" disclosure banner on a single
       page, if it's tagged ai-slop or ai-drafted. No-op otherwise. Shared
-      by every section's single.html (posts, newsletter). */}}
+      by every section's single.html (posts). */}}
 {{- if partial "is_ai_tagged.html" . }}
 <div class="ai-banner">
   <svg class="ai-banner-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
