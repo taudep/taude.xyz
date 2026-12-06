@@ -1,0 +1,11 @@
+{{- /* Splits the posts section into Todd's own posts and AI notes
+      (pages tagged ai-slop or ai-drafted, via is_ai_tagged.html).
+      Returns a dict with "mine" and "ai" slices, newest first. */}}
+{{- $pages := where site.RegularPages "Section" "posts" }}
+{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
+{{- $mine := slice }}
+{{- $ai := slice }}
+{{- range $pages.ByDate.Reverse }}
+{{- if partial "is_ai_tagged.html" . }}{{ $ai = $ai | append . }}{{ else }}{{ $mine = $mine | append . }}{{ end }}
+{{- end }}
+{{- return (dict "mine" $mine "ai" $ai) }}

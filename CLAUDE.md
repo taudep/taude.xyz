@@ -72,14 +72,19 @@ one change":
   Because list pages also call `partial "post_meta.html"`, this banner
   shows in list-entry footers too, not just single-post view.
 - `layouts/_partials/extend_head.html` — hooks the theme's empty
-  `extend_head.html` extension point to inject a pre-paint script that
-  reads the AI-hide toggle preference from `localStorage` and sets
-  `data-hide-ai` on `<html>` before first render (avoids a flash of AI
-  content on reload). The actual hide rule lives in
-  `assets/css/extended/custom.css` as
-  `html[data-hide-ai="true"] .home-entry--ai { display: none }`; the
-  toggle UI + its own preference-writing script live inline in
-  `layouts/_partials/sidebar.html` (home page only).
+  `extend_head.html` extension point (Google font + mermaid loader).
+- **Posts vs AI Notes** — split by tag, not folder. Posts tagged `ai-slop`
+  or `ai-drafted` (`_partials/is_ai_tagged.html`) stay in `content/posts/`
+  but are listed on `/ai-notes/` (`content/ai-notes/_index.md` +
+  `layouts/ai-notes/list.html`), not `/posts/`. The homepage shows Todd's
+  own posts first, then a "My AI Notes" divider and the AI ones.
+  `_partials/split_posts.html` does the split; `_partials/post_list.html`
+  renders a list.
+- **TAUDE banner** — `_partials/taude_banner.html`, included in
+  `baseof.html` under the nav on every page. Text and links live in
+  `[params.taudeBanner]` in `hugo.toml`; a link with an empty `url` shows as
+  greyed "(soon)" text. Stub pages: `content/taude/_index.md`,
+  `content/taude/roadmap.md`.
 - `layouts/til/list.html`, `layouts/quotes/{list,single}.html` — custom
   layouts for those sections' non-default presentation (topic-pill row for
   til, blockquote-only rendering for quotes).
