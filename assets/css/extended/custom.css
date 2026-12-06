@@ -536,16 +536,28 @@ pre.mermaid svg {
 }
 
 .taude-banner-inner {
+    /* TAUDE/MGNR palette (static/product/index.html): teal into navy,
+       cream text, amber edge and accents. Same in light and dark mode on
+       purpose: it's the product's own look, not the blog's. The teal is
+       deepened from the palette's #12A5A4 to #0A7877 so cream text keeps
+       ~4.7:1 contrast at the brightest end. */
+    --tb-navy: #09243A;
+    --tb-deep: #061827;
+    --tb-cream: #F8F1DE;
+    --tb-orange: #F04B16;
+    --tb-amber: #F5A900;
+    --tb-teal: #12A5A4;
+    --tb-muted: #9fb2c3;
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 8px 14px;
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--ai-accent);
-    border-radius: 6px;
-    background: var(--code-bg);
+    padding: 10px 16px;
+    border: 1px solid #0b6766;
+    border-left: 4px solid var(--tb-amber);
+    border-radius: 8px;
+    background: linear-gradient(115deg, #0A7877 0%, #0b5866 45%, var(--tb-navy) 100%);
     font-size: 14px;
-    color: var(--secondary);
+    color: var(--tb-cream);
 }
 
 .taude-banner-icon {
@@ -553,6 +565,7 @@ pre.mermaid svg {
     width: 36px;
     height: 36px;
     border-radius: 8px;
+    box-shadow: 0 0 0 1px rgba(248, 241, 222, 0.25);
 }
 
 .taude-banner-body {
@@ -571,7 +584,12 @@ pre.mermaid svg {
 }
 
 .taude-banner-text strong {
-    color: var(--primary);
+    color: var(--tb-cream);
+    letter-spacing: 0.02em;
+    text-decoration: underline;
+    text-decoration-color: var(--tb-amber);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
 }
 
 .taude-banner-links {
@@ -582,13 +600,18 @@ pre.mermaid svg {
 }
 
 .taude-banner-links a {
-    color: var(--primary);
+    color: var(--tb-cream);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-decoration-color: var(--tb-amber);
+    text-underline-offset: 3px;
+}
+
+.taude-banner-links a:hover {
+    color: var(--tb-amber);
 }
 
 .taude-banner-soon {
-    opacity: 0.6;
+    color: #cfe3ea;
     font-style: italic;
 }
 
@@ -606,4 +629,13 @@ pre.mermaid svg {
     margin: 1em auto;
     max-width: 100%;
     height: auto;
+}
+
+/* Optional one-line description under a pinned link (`summary` on a
+   [[params.pinnedLinks]] entry in hugo.toml). */
+.sidebar-pinned-summary {
+    margin: 2px 0 4px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--secondary);
 }

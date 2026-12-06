@@ -29,13 +29,18 @@ buildExpired = false
   ShowBreadCrumbs = true
   ShowCodeCopyButtons = true
   ShowToc = true
+  # No "© · Powered by Hugo & PaperMod" footer bar; the stack (with credit
+  # links to Hugo and PaperMod) is written up in "The tool stack behind
+  # this blog". Scroll-to-top and theme scripts still load.
+  hideFooter = true
   disableSpecial1stPost = true
   sidebarBio = "Taude — notes on AI, software, and management, plus whatever else sticks."
 
   [[params.pinnedLinks]]
     title = "Claude Code Quick Tips"
-    url = "/tags/ai-tip/"
+    url = "/posts/10-claude-code-tips/"
     icon = "ai"
+    summary = "Ten tips in three parts: keeping context small, subagents and usage limits, and making your setup do the work."
 
   [[params.pinnedLinks]]
     title = "Today I Learned..."
