@@ -57,7 +57,7 @@ The full source is in [`zsh/pm-env`](https://github.com/taudep/dot-local/blob/ma
 ```zsh
 # Detects 'op' or 'bw' from PATH, or reads PM_BACKEND if set.
 _pm_backend() {
-  if -n "$PM_BACKEND"; then
+  if [[ -n "$PM_BACKEND" ]]; then
     echo "$PM_BACKEND"
     return
   fi
@@ -79,7 +79,7 @@ _pm_read_note() {
       op read "op://${vault}/${note}/notesPlain"
       ;;
     bw)
-      if -z "$BW_SESSION"; then
+      if [[ -z "$BW_SESSION" ]]; then
         echo "error: BW_SESSION not set. Run: bw-unlock" >&2
         return 1
       fi
@@ -102,18 +102,18 @@ _pm_read_note() {
 #        op-env op://Vault/I/field (legacy 1Password URI)
 op-env() {
   local arg="${1:-${PM_NOTE_NAME}}"
-  if -z "$arg"; then
+  if [[ -z "$arg" ]]; then
     echo "error: no note name given. Set PM_NOTE_NAME or pass a note name." >&2
     return 1
   fi
   local content line varname
-  if "$arg" == op://*; then
+  if [[ "$arg" == op://* ]]; then
     content=$(op read "$arg") || return 1
   else
     content=$(_pm_read_note "$arg") || return 1
   fi
   while IFS= read -r line; do
-    | "$line" == \#* && continue
+    [[ -z "$line" || "$line" == \#* ]] && continue
     line="${line#export }"
     if [[ "$line" =~ ^([A-Za-z_][A-Za-z0-9_]*)=(.+)$ ]]; then
       varname="${match[1]}"
@@ -155,7 +155,7 @@ export PM_NOTE_NAME=personal-dev-secrets
 The tracked `~/.zshrc` just sources it at the end:
 
 ```zsh
--f ~/.zshrc.local && source ~/.zshrc.local
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 ```
 
 ## Daily Usage

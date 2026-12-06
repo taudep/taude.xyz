@@ -35,8 +35,11 @@ Obsidian vault, under:
      from `content/`, even if a note is removed from the vault)
    - copies the standalone `About.md` into `content/about.md`
    - cleans up Obsidian-specific syntax via `scripts/clean_obsidian_links.py`:
-     flattens `[[wikilinks]]`, converts `![[embeds]]` to standard markdown
-     image syntax, and fixes `draft: "true"/"false"` (a quoted string,
+     flattens `[[wikilinks]]`, publishes embedded images (`![[shot.png]]`,
+     or `![[shot.png|320]]` for a 320px-wide, centred image) to
+     `static/images/posts/` shrunk and web-safe, rewriting the embed to
+     point there (new image files show up in the git status and get
+     committed with the post), and fixes `draft: "true"/"false"` (a quoted string,
      which is what Obsidian Templater emits) into real YAML booleans so
      Hugo's `buildDrafts = false` actually takes effect
    - builds the site locally with `hugo --minify` to catch broken

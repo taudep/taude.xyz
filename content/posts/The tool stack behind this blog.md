@@ -70,7 +70,7 @@ script is the bridge between "notes in Obsidian" and "live on taude.xyz."
 It rsyncs markdown out of each vault folder into the matching `content/`
 folder in the Hugo repo, cleans up a few
 [Obsidian-isms](https://github.com/taudep/taude.xyz/blob/master/scripts/clean_obsidian_links.py)
-along the way — flattens `wikilinks`, converts `![embeds](embeds)` to
+along the way — flattens `[[wikilinks]]`, converts `![[embeds]]` to
 normal markdown image syntax, and fixes the quoted `draft: "true"`
 string Templater writes into a real YAML boolean, since a quoted string
 doesn't reliably behave like a boolean to Hugo — then
