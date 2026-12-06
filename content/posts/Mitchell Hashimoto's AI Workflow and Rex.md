@@ -69,6 +69,12 @@ Rex's first public release is, in his words, "a better terminal that survives re
 
 - **It survives restarts.** He quits Rex on his Mac Studio, relaunches it, and everything is where he left it.
 - **The phone is a real client.** He opens the iOS app and the desktop window resizes to iPhone dimensions; scrolling on one scrolls the other; a new tab on the phone appears on the Mac. He launches Claude from his phone. Dictation works for prompts. "All the remote terminals, iPhone terminals didn't feel good enough for me. This one passes the bar for us. I use this mobile app every day." ([15:15](https://www.youtube.com/watch?v=rF50NzSIpik&t=915s)) This is why he now does everything through command-line tools: so he can reach it from anywhere.
+
+  <figure style="max-width: 320px; margin: 1em auto;">
+    <img src="/posts/rex-ios-app-claude-session.jpg" alt="Phone screenshot of a Claude Code session running in the Rex iOS app" width="320" loading="lazy">
+    <figcaption style="text-align: center; font-weight: normal; font-size: 14px; color: var(--secondary);">Rex's iOS app on my own phone: a Claude Code session, picked up mid-task.</figcaption>
+  </figure>
+
 - **Local and remote are the same thing.** People watch the whole demo, then ask whether it can connect to a remote host too. It already was one.
 
 > "You shouldn't care or know whether something is local or remote. It should just feel local." ([15:23](https://www.youtube.com/watch?v=rF50NzSIpik&t=923s))
