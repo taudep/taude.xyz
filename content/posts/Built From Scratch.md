@@ -8,7 +8,7 @@ tags:
   - agents
 slug: "yc-ai-native-company-playbook"
 ---
-*A combined summary of two Y Combinator talks: Charlie Warren's [How to Build an AI-Native Services Company](https://www.youtube.com/watch?v=gSNFJbgoaHI) (11 minutes) and Diana Hu's [How To Build A Company With AI From The Ground Up](https://www.youtube.com/watch?v=EN7frwQIbKc) (10 minutes; [YC library page](https://www.ycombinator.com/library/OX-how-to-build-a-company-with-ai-from-the-ground-up)). The arguments are theirs; this summary was drafted with AI.*
+*A combined summary of two Y Combinator talks: Charlie Warren's [How to Build an AI-Native Services Company](https://www.youtube.com/watch?v=gSNFJbgoaHI) (11 minutes) and Diana Hu's [How To Build A Company With AI From The Ground Up](https://www.youtube.com/watch?v=EN7frwQIbKc) (10 minutes; [YC library page](https://www.ycombinator.com/library/OX-how-to-build-a-company-with-ai-from-the-ground-up)). The arguments are theirs.*
 
 Two short talks from Y Combinator make one argument. AI rewards companies designed around it from the first day and punishes those that bolt it on later. Charlie Warren's talk is about what to sell: the finished work, not software for someone else to do the work with. Diana Hu's is about how to run the company that sells it: as a feedback loop, with few managers and a large bill for AI models. Read together, they amount to a playbook. Both speakers admit it is unproven.
 

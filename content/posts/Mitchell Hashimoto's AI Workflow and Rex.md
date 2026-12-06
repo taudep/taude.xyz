@@ -9,7 +9,7 @@ tags:
   - workflow
 slug: "mitchell-hashimoto-ai-workflow-rex"
 ---
-*A summary of Julia Rosenberg's [Show Me Your Stack interview with Mitchell Hashimoto](https://www.youtube.com/watch?v=rF50NzSIpik) (22 minutes), titled "Why the Ghostty Creator Stopped Using Ghostty". The ideas and quotes are his; quotes are lightly trimmed of "like" and "um" from the transcript. This summary was drafted with AI.*
+*A summary of Julia Rosenberg's [Show Me Your Stack interview with Mitchell Hashimoto](https://www.youtube.com/watch?v=rF50NzSIpik) (22 minutes), titled "Why the Ghostty Creator Stopped Using Ghostty". The ideas and quotes are his; quotes are lightly trimmed of "like" and "um" from the transcript.*
 
 Mitchell Hashimoto co-founded HashiCorp (Vagrant, Terraform), then built [Ghostty](https://ghostty.org), the terminal most of your friends now use. His new company, Super Logical, is building [Rex](https://superlogical.com/rex), and the answer to the video's title is simple: he now spends his day in Rex, which is built on libghostty. The interview is short and worth watching in full. Three things stand out: a sharp definition of taste, an AI workflow that is heavy on agents but deliberately not automated end to end, and a case for a terminal that doesn't care where it runs.
 
