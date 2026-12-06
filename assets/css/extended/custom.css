@@ -469,42 +469,38 @@ a.quote-author:hover {
 }
 
 .ai-banner {
+    /* A single muted line above the post, not a bordered box. */
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    margin-bottom: var(--content-gap);
-    border-radius: 8px;
-    background: var(--code-bg);
-    border: 1px solid var(--border);
+    gap: 6px;
+    margin-bottom: 6px;
     color: var(--secondary);
-    font-size: 14px;
+    font-size: 13px;
+    font-style: italic;
 }
 
 .ai-banner-icon {
     flex: none;
-    width: 18px;
-    height: 18px;
+    width: 14px;
+    height: 14px;
     color: var(--ai-accent);
 }
 
 .backdated-banner {
+    /* A single muted line above the post, not a bordered box. */
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    margin-bottom: var(--content-gap);
-    border-radius: 8px;
-    background: var(--code-bg);
-    border: 1px solid var(--border);
+    gap: 6px;
+    margin-bottom: 6px;
     color: var(--secondary);
-    font-size: 14px;
+    font-size: 13px;
+    font-style: italic;
 }
 
 .backdated-banner-icon {
     flex: none;
-    width: 18px;
-    height: 18px;
+    width: 14px;
+    height: 14px;
     color: var(--secondary);
 }
 
@@ -536,11 +532,12 @@ pre.mermaid svg {
 }
 
 .taude-banner-inner {
-    /* TAUDE/MGNR palette (static/product/index.html): teal into navy,
-       cream text, amber edge and accents. Same in light and dark mode on
+    /* TAUDE/MGNR palette (static/product/index.html): flat teal (no
+       gradient - see the "LLM UI smells" audit), cream text, amber edge
+       and accents. Same in light and dark mode on
        purpose: it's the product's own look, not the blog's. The teal is
        deepened from the palette's #12A5A4 to #0A7877 so cream text keeps
-       ~4.7:1 contrast at the brightest end. */
+       ~4.7:1 contrast. */
     --tb-navy: #09243A;
     --tb-deep: #061827;
     --tb-cream: #F8F1DE;
@@ -555,7 +552,7 @@ pre.mermaid svg {
     border: 1px solid #0b6766;
     border-left: 4px solid var(--tb-amber);
     border-radius: 8px;
-    background: linear-gradient(115deg, #0A7877 0%, #0b5866 45%, var(--tb-navy) 100%);
+    background: #0A7877;
     font-size: 14px;
     color: var(--tb-cream);
 }
