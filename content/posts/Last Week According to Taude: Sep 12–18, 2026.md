@@ -1,5 +1,5 @@
 ---
-title: "Weekly Roundup: Sep 12–18, 2026"
+title: "Last Week According to Taude: Sep 12–18, 2026"
 date: 2026-09-19
 draft: false
 tags:

@@ -1,5 +1,5 @@
 ---
-title: "Weekly Roundup: Oct 5–30, 2026"
+title: "Last Week According to Taude: Oct 5–30, 2026"
 date: 2026-10-30
 draft: false
 tags:

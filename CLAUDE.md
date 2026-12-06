@@ -48,7 +48,7 @@ different sync patterns, don't confuse them:
   `SECTION_MAP`'s `ai-drafted:posts` entry) — there is no
   `content/ai-drafted/` section on the Hugo side.
 - The vault's `weekly-roundups/` folder works the same way
-  (`weekly-roundups:posts`): weekly roundups (written by the
+  (`weekly-roundups:posts`): weekly roundups ("Last Week According to Taude: …", written by the
   `last-week-in-review` skill) are ordinary posts tagged `weekly-roundup`
   and `ai-drafted`, collected at `/tags/weekly-roundup/`. The old
   `newsletter` section was retired in Dec 2026; `aliases` on each roundup

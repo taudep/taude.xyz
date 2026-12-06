@@ -3,7 +3,7 @@ name: last-week-in-review
 description: Use when the user wants a weekly roundup post of interesting things from their archivore reading feed published to taude.xyz — e.g. "/last-week-in-review", "write this week's roundup", "write this week's newsletter", "what should go in this week's roundup". Triggers on requests for a digest/roundup/newsletter of recently captured articles, not a single-article writeup.
 ---
 
-# Weekly Roundup
+# Last Week According to Taude
 
 Turns archivore's captured reading (Hacker News, X, and whatever other
 sources it's watching) into a Substack-style weekly roundup post: roughly 15
@@ -78,7 +78,7 @@ little dry, not marketing copy. If a voice-profile file later appears at
 
 ## 4. Assemble the post
 
-Title: `Weekly Roundup: <date range>` — using the actual span of
+Title: `Last Week According to Taude: <date range>` — using the actual span of
 dates the picks cover (e.g. `Sep 12–19, 2026`), not a fixed phrase, since
 the window can expand.
 
@@ -177,5 +177,5 @@ not because review doesn't matter.
 | Dropping the `ai-drafted` or `weekly-roundup` tag | Keep both: `ai-drafted` drives the AI banner and AI Notes listing, `weekly-roundup` groups roundups |
 | Silently narrowing to 7 days when candidates run short | Expand the window (the script already does); reflect the real span in the title/opening |
 | Declaring the roundup "published" right after `git push` | Poll `gh run list` and confirm the deploy actually succeeded |
-| Unquoted `title:` in front matter when the date range contains a colon (e.g. `title: Weekly Roundup: Sep 22 – Oct 11, 2026`) | The colon breaks YAML parsing and fails the Hugo build — always quote the title: `title: "Weekly Roundup: ..."` |
+| Unquoted `title:` in front matter when the date range contains a colon (e.g. `title: Last Week According to Taude: Sep 22 – Oct 11, 2026`) | The colon breaks YAML parsing and fails the Hugo build — always quote the title: `title: "Last Week According to Taude: ..."` |
 | Auto-publishing (or asking for approval) when the dispatching prompt didn't actually say which one | The prompt's explicit statement decides it, not a guess about whether a human seems to be present — see "Automated (non-interactive) mode" |
