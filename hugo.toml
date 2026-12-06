@@ -49,7 +49,7 @@ buildExpired = false
   # A link with an empty url renders as greyed "(soon)" text.
   [params.taudeBanner]
     icon = "/product/img/taude-classic-dark.svg"
-    text = "I'm building **MGNR** (formerly taude), a command center for too much work. It's a multi-agent harness, so your software factory isn't locked into one vendor's models, APIs or abstractions, and it takes the boring work off your plate so you get your hours back for building product."
+    text = "I'm building **MGNR** (formerly taude): a command center for too much work. Run your software factory on any model, and hand off the boring stuff."
 
     [[params.taudeBanner.links]]
       title = "What it is"
