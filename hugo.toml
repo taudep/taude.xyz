@@ -48,7 +48,8 @@ buildExpired = false
   # Site-wide TAUDE strip under the nav (layouts/_partials/taude_banner.html).
   # A link with an empty url renders as greyed "(soon)" text.
   [params.taudeBanner]
-    text = "I'm building **TAUDE** (maybe *MGNR* by the time it's ready for everyone): a command centre for too much work."
+    icon = "/product/img/taude-classic-dark.svg"
+    text = "I'm building **MGNR** (formerly taude), a command center for too much work. It's a multi-agent harness, so your software factory isn't locked into one vendor's models, APIs or abstractions, and it takes the boring work off your plate so you get your hours back for building product."
 
     [[params.taudeBanner.links]]
       title = "What it is"
@@ -59,7 +60,7 @@ buildExpired = false
       url = "/taude/roadmap/"
 
     [[params.taudeBanner.links]]
-      title = "Why TAUDE"
+      title = "Why MGNR"
       url = ""
 
     [[params.taudeBanner.links]]

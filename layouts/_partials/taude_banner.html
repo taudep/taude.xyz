@@ -1,19 +1,24 @@
-{{- /* Site-wide TAUDE strip under the nav. Text and links come from
-      [params.taudeBanner] in hugo.toml; a link without a url shows as
-      greyed "soon" text until its page exists. */}}
+{{- /* Site-wide TAUDE/MGNR strip under the nav. Text, icon and links come
+      from [params.taudeBanner] in hugo.toml; a link without a url shows
+      as greyed "soon" text until its page exists. */}}
 {{- with site.Params.taudeBanner }}
 <div class="taude-banner">
   <div class="taude-banner-inner">
-    <span class="taude-banner-text">{{ .text | markdownify }}</span>
-    <span class="taude-banner-links">
-      {{- range .links }}
-      {{- if .url }}
-      <a href="{{ .url | relURL }}">{{ .title }}</a>
-      {{- else }}
-      <span class="taude-banner-soon">{{ .title }} (soon)</span>
-      {{- end }}
-      {{- end }}
-    </span>
+    {{- with .icon }}
+    <img class="taude-banner-icon" src="{{ . | relURL }}" alt="" width="36" height="36">
+    {{- end }}
+    <div class="taude-banner-body">
+      <span class="taude-banner-text">{{ .text | markdownify }}</span>
+      <span class="taude-banner-links">
+        {{- range .links }}
+        {{- if .url }}
+        <a href="{{ .url | relURL }}">{{ .title }}</a>
+        {{- else }}
+        <span class="taude-banner-soon">{{ .title }} (soon)</span>
+        {{- end }}
+        {{- end }}
+      </span>
+    </div>
   </div>
 </div>
 {{- end }}

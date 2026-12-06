@@ -537,9 +537,8 @@ pre.mermaid svg {
 
 .taude-banner-inner {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 14px;
+    align-items: center;
+    gap: 12px;
     padding: 8px 14px;
     border: 1px solid var(--border);
     border-left: 3px solid var(--ai-accent);
@@ -547,6 +546,28 @@ pre.mermaid svg {
     background: var(--code-bg);
     font-size: 14px;
     color: var(--secondary);
+}
+
+.taude-banner-icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+}
+
+.taude-banner-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+}
+
+.taude-banner-text {
+    flex: 1 1 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .taude-banner-text strong {
