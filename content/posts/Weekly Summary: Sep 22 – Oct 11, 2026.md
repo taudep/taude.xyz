@@ -1,11 +1,13 @@
 ---
-title: "Last Week in Review: Sep 22 – Oct 11, 2026"
+title: "Weekly Summary: Sep 22 – Oct 11, 2026"
 date: 2026-10-11
 draft: false
 tags:
   - ai-drafted
-  - newsletter
+  - weekly-roundup
 slug: "last-week-in-review-sep-22-oct-11-2026"
+aliases:
+  - /newsletter/last-week-in-review-sep-22-oct-11-2026/
 ---
 
 This issue covers three weeks, not one. Archivore's capture pipeline sat idle from Sep 23 to Oct 11 — a scheduling gap, now fixed — so this catches up on everything that piled up behind it. Fifteen picks below: Git's coming break with its own past, three separate corrections to AI-industry hype, a surveillance fight in Missouri, and a wooden typewriter that, against its own warning label, actually types.

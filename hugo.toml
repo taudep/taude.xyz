@@ -42,6 +42,10 @@ buildExpired = false
     url = "/til/"
 
   [[params.pinnedLinks]]
+    title = "Experiments"
+    url = "/experiments/"
+
+  [[params.pinnedLinks]]
     title = "Brainflick flashcards"
     url = "/brainflick/"
 
@@ -84,49 +88,29 @@ buildExpired = false
     url = "https://www.instagram.com/taude.xyz/"
 
 [[menu.main]]
-  name = "About"
-  url = "/about/"
-  weight = 1
-
-[[menu.main]]
-  name = "Experiments"
-  url = "/experiments/"
-  weight = 2
-
-[[menu.main]]
-  name = "TIL"
-  url = "/til/"
-  weight = 3
-
-[[menu.main]]
   name = "Posts"
   url = "/posts/"
-  weight = 4
+  weight = 1
 
 [[menu.main]]
   name = "AI Notes"
   url = "/ai-notes/"
-  weight = 5
-
-[[menu.main]]
-  name = "Newsletter"
-  url = "/newsletter/"
-  weight = 6
+  weight = 2
 
 [[menu.main]]
   name = "Quotes"
   url = "/quotes/"
-  weight = 7
+  weight = 3
 
 [[menu.main]]
   name = "Tags"
   url = "/tags/"
-  weight = 8
+  weight = 4
 
 [[menu.main]]
   name = "Search"
   url = "/search/"
-  weight = 9
+  weight = 5
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]

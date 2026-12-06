@@ -3,7 +3,7 @@
 # requires-python = ">=3.12"
 # dependencies = ["pyyaml"]
 # ///
-"""List archivore vault articles as newsletter candidates.
+"""List archivore vault articles as weekly roundup candidates.
 
 Reads archivore's own config (~/.config/archivore/config.yaml) for
 output_dir, falling back to its packaged default if unset. Parses each

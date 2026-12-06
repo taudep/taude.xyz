@@ -591,3 +591,10 @@ pre.mermaid svg {
     opacity: 0.6;
     font-style: italic;
 }
+
+/* Links inside a list page's intro (e.g. the Weekly Summary blurb) */
+.post-description a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}

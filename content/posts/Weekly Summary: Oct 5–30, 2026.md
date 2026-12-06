@@ -1,11 +1,13 @@
 ---
-title: "Last Week in Review: Oct 5–30, 2026"
+title: "Weekly Summary: Oct 5–30, 2026"
 date: 2026-10-30
 draft: false
 tags:
   - ai-drafted
-  - newsletter
+  - weekly-roundup
 slug: "last-week-in-review-oct-5-30-2026"
+aliases:
+  - /newsletter/last-week-in-review-oct-5-30-2026/
 ---
 A quiet capture stretch meant reaching back to early October to fill this out, so this issue covers four weeks, not one. The theme that kept surfacing: AI makes building cheap, and everyone from solo engineers to Cisco and Anthropic is working out what that does to the rest of the job.
 

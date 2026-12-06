@@ -1,11 +1,13 @@
 ---
-title: "Last Week in Review: Sep 12–18, 2026"
+title: "Weekly Summary: Sep 12–18, 2026"
 date: 2026-09-19
 draft: false
 tags:
   - ai-drafted
-  - newsletter
+  - weekly-roundup
 slug: "last-week-in-review-sep-12-18-2026"
+aliases:
+  - /newsletter/last-week-in-review-sep-12-18-2026/
 ---
 Fifteen things worth your time from the past week, pulled out of whatever archivore caught me reading. A quieter week for big model releases, a heavier one for people arguing about who's stealing from whom.
 

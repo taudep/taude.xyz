@@ -1,19 +1,23 @@
 ---
 name: last-week-in-review
-description: Use when the user wants a weekly newsletter-style digest of interesting things from their archivore reading feed published to taude.xyz — e.g. "/last-week-in-review", "write this week's newsletter", "what should go in this week's roundup". Triggers on requests for a digest/roundup/newsletter of recently captured articles, not a single-article writeup.
+description: Use when the user wants a weekly roundup post of interesting things from their archivore reading feed published to taude.xyz — e.g. "/last-week-in-review", "write this week's roundup", "write this week's newsletter", "what should go in this week's roundup". Triggers on requests for a digest/roundup/newsletter of recently captured articles, not a single-article writeup.
 ---
 
-# Last Week in Review
+# Weekly Summary
 
 Turns archivore's captured reading (Hacker News, X, and whatever other
-sources it's watching) into a Substack-style newsletter: roughly 15
+sources it's watching) into a Substack-style weekly roundup post: roughly 15
 picks, each with a short blurb in Todd's voice on why it's worth reading.
-Publishes to taude.xyz's dedicated `/newsletter/` section.
+Publishes to taude.xyz as an ordinary post tagged `weekly-roundup`.
+There is no separate newsletter section (it was retired in Dec 2026): a
+roundup lives in `content/posts/`, is listed under AI Notes (it's tagged
+`ai-drafted`), and is collected at `/tags/weekly-roundup/`. Old
+`/newsletter/...` URLs redirect via `aliases`.
 
 ## 1. Gather candidates
 
 ```bash
-uv run <this skill's dir>/gather_candidates.py --days 7 --target 15 > /tmp/newsletter_candidates.json
+uv run <this skill's dir>/gather_candidates.py --days 7 --target 15 > /tmp/roundup_candidates.json
 ```
 
 **Redirect stdout only — never `2>&1`.** On its first run in a fresh
@@ -45,12 +49,12 @@ a reader's time:
   reasoning behind it does.
 - **Favor substance over hype.** A concrete technical teardown, a
   contrarian argument, or a real "I learned this" post beats generic
-  AI-industry-news that everyone's newsletter will also cover this week.
+  AI-industry-news that everyone's roundup will also cover this week.
 - Aim for topic variety across the final list — not 10 LLM-release posts
   and nothing else, even if that's most of what got captured.
 
 If the window had to expand past 7 days to reach 15, keep that in mind:
-the newsletter's date range and framing should reflect what it actually
+the roundup's date range and framing should reflect what it actually
 covers, not "the last week."
 
 ## 3. Read each shortlisted item, then write its blurb
@@ -74,7 +78,7 @@ little dry, not marketing copy. If a voice-profile file later appears at
 
 ## 4. Assemble the post
 
-Title: `Last Week in Review: <date range>` — using the actual span of
+Title: `Weekly Summary: <date range>` — using the actual span of
 dates the picks cover (e.g. `Sep 12–19, 2026`), not a fixed phrase, since
 the window can expand.
 
@@ -99,11 +103,11 @@ grouping by theme is fine too if a natural grouping emerged in step 2.
 
 Write to the vault at:
 ```
-~/Library/Mobile Documents/com~apple~CloudDocs/Todd's Obsidian Vault/1 Projects/taude.xyz Blog/newsletter/<Title>.md
+~/Library/Mobile Documents/com~apple~CloudDocs/Todd's Obsidian Vault/1 Projects/taude.xyz Blog/weekly-roundups/<Title>.md
 ```
-(title used verbatim as the filename — this is its own vault folder,
-separate from `ai-drafted/`, since it maps to the dedicated `newsletter`
-section, not `posts`.)
+(title used verbatim as the filename. `weekly-roundups/` is its own vault
+folder so roundups stay grouped in Obsidian, but `scripts/publish.sh` maps
+it into `content/posts/`, the same as `posts/` and `ai-drafted/`.)
 
 Front matter:
 ```yaml
@@ -113,12 +117,13 @@ date: <today, YYYY-MM-DD>
 draft: true
 tags:
   - ai-drafted
-  - newsletter
+  - weekly-roundup
 ---
 ```
-`ai-drafted` is what triggers the site's "Drafted with Claude" disclosure
-banner regardless of which section the post lives in — keep it even
-though this isn't going into `posts/`. Write real values directly; this
+`ai-drafted` triggers the "Drafted with Claude" banner and sorts the post
+into AI Notes rather than Posts; `weekly-roundup` is what groups roundups
+together at `/tags/weekly-roundup/`. Keep both. Always quote the title
+(see Common Mistakes). Write real values directly; this
 note isn't created through Obsidian's template flow, so there's no
 Templater syntax to worry about leaving unevaluated.
 
@@ -131,7 +136,7 @@ Templater syntax to worry about leaving unevaluated.
    go-ahead in chat before pushing — the script's own y/N prompt isn't a
    substitute for that.
 3. Flip `draft: false` in the vault file once approved (edit the synced
-   `content/newsletter/<Title>.md` too, or re-sync after editing the
+   `content/posts/<Title>.md` too, or re-sync after editing the
    vault copy — either way both must agree before publish).
 4. Push, then confirm the GitHub Actions deploy actually completed —
    see `publish-taude-blog` for the exact `gh run list` polling commands.
@@ -152,7 +157,7 @@ published URL alone on its own line, prefixed `PUBLISHED: `, so the
 orchestrating script can extract it with a simple grep.
 
 Every other invocation — typing `/last-week-in-review` yourself, "write this
-week's newsletter", anything asked in chat — keeps the full review gate.
+week's roundup", anything asked in chat — keeps the full review gate.
 This exception is narrow on purpose: it exists because there's no one to ask,
 not because review doesn't matter.
 
@@ -167,9 +172,10 @@ not because review doesn't matter.
 | Several near-duplicate items in the final 15 | Dedupe by topic — pick the best one per topic, not every one |
 | Blurb just restates the title | State the actual interesting claim or takeaway instead |
 | Skipping the economist-style pass | Always run every blurb through it before saving |
-| Saving to `ai-drafted/` | This skill's own dedicated `newsletter/` vault folder — different section, different mapping |
-| Dropping the `ai-drafted` tag because it's not going into `posts/` | Keep it — the AI-banner logic is tag-based, not section-based |
+| Saving to `ai-drafted/` or `posts/` | Use the `weekly-roundups/` vault folder; it publishes into `posts` too, but keeps roundups grouped in Obsidian |
+| Saving to the old `newsletter/` vault folder or tagging `newsletter` | Retired: there is no newsletter section anymore. Use `weekly-roundups/` and the `weekly-roundup` tag |
+| Dropping the `ai-drafted` or `weekly-roundup` tag | Keep both: `ai-drafted` drives the AI banner and AI Notes listing, `weekly-roundup` groups roundups |
 | Silently narrowing to 7 days when candidates run short | Expand the window (the script already does); reflect the real span in the title/opening |
-| Declaring the newsletter "published" right after `git push` | Poll `gh run list` and confirm the deploy actually succeeded |
-| Unquoted `title:` in front matter when the date range contains a colon (e.g. `title: Last Week in Review: Sep 22 – Oct 11, 2026`) | The colon breaks YAML parsing and fails the Hugo build — always quote the title: `title: "Last Week in Review: ..."` |
+| Declaring the roundup "published" right after `git push` | Poll `gh run list` and confirm the deploy actually succeeded |
+| Unquoted `title:` in front matter when the date range contains a colon (e.g. `title: Weekly Summary: Sep 22 – Oct 11, 2026`) | The colon breaks YAML parsing and fails the Hugo build — always quote the title: `title: "Weekly Summary: ..."` |
 | Auto-publishing (or asking for approval) when the dispatching prompt didn't actually say which one | The prompt's explicit statement decides it, not a guess about whether a human seems to be present — see "Automated (non-interactive) mode" |
