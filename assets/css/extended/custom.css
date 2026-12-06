@@ -220,7 +220,7 @@ a.quote-author:hover {
     height: 72px;
     border-radius: 50%;
     object-fit: cover;
-    object-position: top;
+    object-position: center;
     border: 1px solid var(--border);
     margin-bottom: 10px;
 }

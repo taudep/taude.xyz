@@ -80,7 +80,7 @@ buildExpired = false
 
   [[params.socialIcons]]
     name = "instagram"
-    url = "https://www.instagram.com/the.todd.p"
+    url = "https://www.instagram.com/taude.xyz/"
 
 [[menu.main]]
   name = "About"
