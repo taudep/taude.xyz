@@ -1,0 +1,13 @@
+{{- define "main" }}
+
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+</header>
+
+{{- partial "ai_notes_intro.html" . }}
+
+{{- $split := partial "split_posts.html" . }}
+{{- partial "post_list.html" $split.ai }}
+
+{{- end }}{{/* end main */}}

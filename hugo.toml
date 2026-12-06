@@ -45,6 +45,28 @@ buildExpired = false
     title = "Brainflick flashcards"
     url = "/brainflick/"
 
+  # Site-wide TAUDE strip under the nav (layouts/_partials/taude_banner.html).
+  # A link with an empty url renders as greyed "(soon)" text.
+  [params.taudeBanner]
+    icon = "/product/img/taude-classic-dark.svg"
+    text = "I'm building **MGNR** (formerly taude): a command center for too much work. Run your software factory on any model, and hand off the boring stuff."
+
+    [[params.taudeBanner.links]]
+      title = "What it is"
+      url = "/taude/"
+
+    [[params.taudeBanner.links]]
+      title = "Roadmap"
+      url = "/taude/roadmap/"
+
+    [[params.taudeBanner.links]]
+      title = "Why MGNR"
+      url = ""
+
+    [[params.taudeBanner.links]]
+      title = "Legacy Taude product page"
+      url = "/product/"
+
   [[params.socialIcons]]
     name = "github"
     url = "https://github.com/taudep"
@@ -59,7 +81,7 @@ buildExpired = false
 
   [[params.socialIcons]]
     name = "instagram"
-    url = "https://www.instagram.com/the.todd.p"
+    url = "https://www.instagram.com/taude.xyz/"
 
 [[menu.main]]
   name = "About"
@@ -82,24 +104,29 @@ buildExpired = false
   weight = 4
 
 [[menu.main]]
+  name = "AI Notes"
+  url = "/ai-notes/"
+  weight = 5
+
+[[menu.main]]
   name = "Newsletter"
   url = "/newsletter/"
-  weight = 5
+  weight = 6
 
 [[menu.main]]
   name = "Quotes"
   url = "/quotes/"
-  weight = 6
+  weight = 7
 
 [[menu.main]]
   name = "Tags"
   url = "/tags/"
-  weight = 7
+  weight = 8
 
 [[menu.main]]
   name = "Search"
   url = "/search/"
-  weight = 8
+  weight = 9
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]

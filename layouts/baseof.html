@@ -22,6 +22,7 @@
 <body id="top">
 {{- end }}
     {{ partialCached "header.html" . .Page -}}
+    {{ partialCached "taude_banner.html" . }}
     <div class="page-layout">
         <main class="main">
             {{- block "main" . }}{{ end }}
