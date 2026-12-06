@@ -18,7 +18,7 @@ what a coding agent needs that isn't already there or needs emphasis.
 ./scripts/publish.sh [--preview] [commit message]  # sync Obsidian vault -> content/, build, commit, push
 hugo --minify                                      # build only, no sync/commit (use this to verify template/frontmatter changes)
 hugo server -D                                     # local preview at localhost:1313, drafts included
-python3 scripts/clean_obsidian_links.py <files...>  # run the Obsidian markdown cleanup manually on specific files
+uv run --script scripts/clean_obsidian_links.py [--vault <vault root>] <files...>  # run the Obsidian cleanup by hand (--vault also publishes images)
 gh run list --repo taudep/taude.xyz --limit 1       # check GitHub Actions deploy status after a push
 ```
 
@@ -160,6 +160,20 @@ vault side alone won't show the problem.
   only sets `published`/`created`), one is inserted rather than skipped —
   Hugo's own fallback to those alternate field names would otherwise
   silently ignore `original_date` if it ever disagreed with them.
+- Images: with `--vault`, embedded images are found anywhere in the vault
+  (Obsidian keeps attachments in one central folder), re-encoded with
+  Pillow into `static/images/posts/<slug>.jpg|png` (JPEG unless pixels are
+  actually transparent; screenshots often carry an all-opaque alpha
+  channel, so `sips -g hasAlpha` isn't enough), and the embed is rewritten.
+  Obsidian's `|320` resize becomes a `#w=320` URL fragment that
+  `layouts/_markup/render-image.html` (an override of the theme's hook)
+  turns into `width="320"` + class `img-sized`. Re-encoding is skipped when
+  the output is newer than the source.
+- Every rewrite (wikilinks, embeds, images) goes through `map_prose`, which
+  skips fenced code blocks and `inline code`. Before that existed, the
+  wikilink regex ate bash `[[ -z "$x" ]]` tests out of code samples in the
+  1Password post, and turned the literal `` `![[embeds]]` `` in "The tool
+  stack behind this blog" into a broken image.
 - `[[wikilinks]]` only resolve to a real link if the target is a key in
   the `KNOWN_PAGES` dict (currently just `about` → `/about/`); anything
   else flattens to plain text. Add an entry there when another actually-

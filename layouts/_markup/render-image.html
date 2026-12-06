@@ -1,0 +1,38 @@
+{{- /* Theme's render-image.html plus one change: a "#w=320" fragment on
+      the image URL (written by scripts/clean_obsidian_links.py from
+      Obsidian's ![[shot.png|320]] resize syntax) becomes width="320" and
+      a centred, fixed-width image instead of a URL fragment. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $width := "" -}}
+{{- with $u.Fragment -}}
+  {{- with findRESubmatch `^w=(\d+)$` . 1 -}}
+    {{- $width = index (index . 0) 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- $src := $u.String -}}
+{{- if $width -}}
+  {{- $src = strings.TrimSuffix (printf "#%s" $u.Fragment) $src -}}
+{{- end -}}
+{{- if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path }}
+  {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+    {{- $src = .RelPermalink -}}
+    {{- with $u.RawQuery -}}
+      {{- $src = printf "%s?%s" $src . -}}
+    {{- end -}}
+    {{- if and $u.Fragment (not $width) -}}
+      {{- $src = printf "%s#%s" $src $u.Fragment -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $attributes := merge .Attributes (dict "alt" .Text "src" $src "title" (.Title | transform.HTMLEscape) "loading" "lazy") -}}
+{{- if $width -}}
+  {{- $attributes = merge $attributes (dict "width" $width "class" "img-sized") -}}
+{{- end -}}
+<img
+  {{- range $k, $v := $attributes -}}
+    {{- if $v -}}
+      {{- printf " %s=%q" $k $v | safeHTMLAttr -}}
+    {{- end -}}
+  {{- end -}}>
+{{- /**/ -}}

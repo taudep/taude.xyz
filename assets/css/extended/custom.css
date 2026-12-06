@@ -598,3 +598,12 @@ pre.mermaid svg {
     text-decoration: underline;
     text-underline-offset: 2px;
 }
+
+/* Images resized in Obsidian (![[shot.png|320]] -> width="320", see
+   layouts/_markup/render-image.html): keep the set width, centre it. */
+.post-content img.img-sized {
+    display: block;
+    margin: 1em auto;
+    max-width: 100%;
+    height: auto;
+}

@@ -109,9 +109,19 @@ are the sources for the about and experiments pages, syncing to
 
 Obsidian wikilinks (`[[Note]]`, `[[Note|alias]]`) and embeds (`![[image.png]]`)
 are fine to leave in your notes — the publish script resolves or flattens
-them automatically (see **What the sync script does**, below). Actual image
-*files* are not copied anywhere yet; if you start embedding images, say so
-and we'll wire up copying attachments into `static/`.
+them automatically (see **What the sync script does**, below).
+
+**Images**: paste or drag a screenshot into a note in Obsidian (it lands in
+the vault's attachments folder, `4 Archive/download/images`) and leave the
+`![[Screenshot ….png]]` embed as Obsidian writes it. On publish, the image
+is found anywhere in the vault, shrunk (max 1400px wide; JPEG unless it has
+real transparency) and copied to `static/images/posts/` under a web-safe
+name, and the embed is rewritten to point there. To show an image smaller,
+use Obsidian's own resize syntax, `![[shot.png|320]]`: it renders 320px
+wide and centred in both Obsidian and on the site (a phone screenshot
+looks right at about 320). `![[shot.png|Some caption]]` sets the alt text
+instead. The image files are committed with the post; there's nothing to
+copy by hand.
 
 ### Backfilling old content
 
@@ -181,7 +191,14 @@ gh run list --repo taudep/taude.xyz --limit 1
 `scripts/clean_obsidian_links.py` runs over every synced file (except
 `_index.md` section-list pages) and:
 
-- Turns `![[image.png]]` into `![image.png](image.png)`.
+- Publishes embedded images (see **Images**, above): `![[shot.png]]`,
+  `![[shot.png|320]]` and local `![alt](shot.png)` become
+  `![alt](/images/posts/shot.jpg)` (a width rides along as `#w=320`, which
+  `layouts/_markup/render-image.html` turns into `width="320"`). Needs
+  `--vault`; `publish.sh` runs it via `uv run --script` so Pillow is
+  available. Non-image embeds (`![[Some Note]]`) flatten to their name.
+- Leaves fenced code blocks and `inline code` untouched, so a post can
+  show Obsidian syntax or bash `[[ … ]]` tests without them being rewritten.
 - Resolves `[[Note]]` / `[[Note|alias]]` against `KNOWN_PAGES` (currently
   just `about` → `/about/`) into a real markdown link when the target is an
   actually-published page; otherwise flattens it to plain text (`Note` /
@@ -272,7 +289,7 @@ ln -sf ~/dev/taude.xyz/skills/<name> ~/.claude/skills/<name>
   (`hugo version`) so a local `hugo --minify` is a reliable predictor of what
   CI will do.
 - **Sidebar bio text**: `params.sidebarBio` in `hugo.toml`. The avatar image
-  is `static/images/logo.webp`; swap the file to change it (referenced by
+  is `static/images/logo.jpg`; swap the file to change it (referenced by
   path in `layouts/_partials/sidebar.html`, no config needed).
 - **`public/` and `resources/` are gitignored on purpose** — CI is the only
   thing that should produce `public/`. If either ever ends up tracked again,

@@ -19,7 +19,7 @@ done
 
 cd "$REPO_DIR"
 
-TARGETS=(content/til content/posts content/quotes content/about.md content/experiments.md)
+TARGETS=(content/til content/posts content/quotes content/about.md content/experiments.md static/images/posts)
 
 # vault_folder:content_dest — multiple vault folders can feed the same
 # content/ section (e.g. ai-drafted/ notes still publish as posts/).
@@ -51,35 +51,14 @@ for pair in "${STANDALONE_MAP[@]}"; do
   fi
 done
 
-# Copy images referenced in synced markdown files.
-# Obsidian stores attachments in a central folder, not alongside notes,
-# so rsync alone won't find them. Search the whole vault for each referenced image.
+# Images: clean_obsidian_links.py finds every image a synced note embeds
+# (![[shot.png]], ![[shot.png|320]], or ![alt](shot.png)) anywhere in the
+# vault - Obsidian keeps attachments in a central folder, not beside notes -
+# and publishes a shrunk, web-safe copy to static/images/posts/.
 OBSIDIAN_ROOT="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Todd's Obsidian Vault"
-while IFS= read -r -d '' md_file; do
-  dest_dir="$(dirname "$md_file")"
-  # Extract local image references: ![alt](filename.ext) — skip http/https URLs
-  grep -oE '!\[[^]]*\]\([^)]+\)' "$md_file" 2>/dev/null \
-    | grep -oE '\([^)]+\)' | tr -d '()' \
-    | grep -iv '^https\?://' \
-    | grep -iE '\.(png|jpg|jpeg|gif|webp|svg)$' \
-    | while IFS= read -r img_name; do
-        dest_img="$dest_dir/$img_name"
-        if [ ! -f "$dest_img" ]; then
-          img_path="$(find "$OBSIDIAN_ROOT" -name "$img_name" 2>/dev/null | head -1)"
-          if [ -n "$img_path" ]; then
-            cp "$img_path" "$dest_img"
-            echo "  image: $img_name -> $dest_dir/"
-          else
-            echo "warning: image not found in vault: $img_name" >&2
-          fi
-        fi
-      done || true
-  # The grep chain above exits non-zero when a file has no images (the
-  # normal case) — `|| true` on the whole pipeline keeps that from
-  # tripping `set -e` and killing the script outright.
-done < <(find content/til content/posts content/quotes -name "*.md" -print0 2>/dev/null)
-
-python3 "$REPO_DIR/scripts/clean_obsidian_links.py" "${TARGETS[@]}"
+# Run via uv (PEP 723 header in the script) so Pillow is available.
+uv run --no-config --script "$REPO_DIR/scripts/clean_obsidian_links.py" --vault "$OBSIDIAN_ROOT" \
+  --images-dir static/images/posts "${TARGETS[@]}"
 
 echo
 echo "Building site to verify..."
