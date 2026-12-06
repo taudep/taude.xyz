@@ -50,10 +50,6 @@ buildExpired = false
     title = "Experiments"
     url = "/experiments/"
 
-  [[params.pinnedLinks]]
-    title = "Brainflick flashcards"
-    url = "/brainflick/"
-
   # Site-wide TAUDE strip under the nav (layouts/_partials/taude_banner.html).
   # A link with an empty url renders as greyed "(soon)" text.
   [params.taudeBanner]
