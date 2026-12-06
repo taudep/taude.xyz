@@ -62,6 +62,10 @@ buildExpired = false
       title = "Why TAUDE"
       url = ""
 
+    [[params.taudeBanner.links]]
+      title = "Legacy Taude product page"
+      url = "/product/"
+
   [[params.socialIcons]]
     name = "github"
     url = "https://github.com/taudep"
