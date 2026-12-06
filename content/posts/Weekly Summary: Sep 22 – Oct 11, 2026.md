@@ -1,5 +1,5 @@
 ---
-title: "Last Week According to Taude: Sep 22 – Oct 11, 2026"
+title: "Weekly Summary: Sep 22 – Oct 11, 2026"
 date: 2026-10-11
 draft: false
 tags:
