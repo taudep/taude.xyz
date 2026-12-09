@@ -7,7 +7,7 @@ tags:
   - agentic-coding
 slug: "stop-saying-software-factory-start-saying-lint-rule"
 ---
-*Lauren Tan wants the phrase "software factory" to die. Her replacement is a checklist, and it lines up with almost everything I've saved about running agents well this year.*
+*Lauren Tan wants the phrase "software factory" to die. Her replacement is a checklist, and other teams writing about running agents well have been reaching the same conclusion.*
 
 Lauren Tan ([@poteto](https://x.com/poteto)), who works on the Grok Bot team at SpaceXSI, posted a [short thread on X](https://x.com/poteto/status/2130046873268334977) saying "software factory" has become "so semantically diffused" that it's now "a meaningless weasel word." It was useful a couple of months ago, she says. Now it mostly gets in the way of talking about what actually makes agents produce better code.
 
@@ -29,11 +29,11 @@ Her argument for the ordering: most of these push judgment out of the agent and 
 
 Her closing line is the bit I keep coming back to: "the best 'factories' are the ones you build and design yourself with your own code!"
 
-## Why it lines up with everything else I've saved
+## Further reading that backs it up
 
-Read on its own, the list looks like a software engineering syllabus. What makes it interesting is that people keep reaching the same conclusion from different directions.
+Read on its own, the list looks like a software engineering syllabus. What makes it convincing is that other people keep reaching the same conclusion from different directions. Each of these is worth reading if you want to go deeper or check the idea against someone else's experience.
 
-**It's "progressive hardening" turned into a menu.** The [Harness Engineering](https://Habitat-Thinking.github.io/ai-literacy-superpowers/plugins/ai-literacy-superpowers/explanation/harness-engineering/) write-up I saved in August describes constraints that start out unchecked, move to being checked by an agent (imperfectly), and end as a deterministic script that blocks the merge. Lauren's list is that end state: everything from item 1 to item 6 is the "deterministic" bucket, and item 7 is what's left over.
+**It's "progressive hardening" turned into a menu.** The [Harness Engineering](https://Habitat-Thinking.github.io/ai-literacy-superpowers/plugins/ai-literacy-superpowers/explanation/harness-engineering/) write-up describes constraints that start out unchecked, move to being checked by an agent (imperfectly), and end as a deterministic script that blocks the merge. Lauren's list is that end state: everything from item 1 to item 6 is the "deterministic" bucket, and item 7 is what's left over.
 
 **FurtherAI got there independently.** In his account of [making an engineering org AI-native](https://twitter.com/sgondala2/status/2115832070274723875), FurtherAI's CTO Sashank Gondala describes turning every bug or review comment that exposed a rule only engineers knew into a small Python check that fails the build and prints the fix. They had 21 of them, and he credits those checks with making no-human merges safe. He reports reverts under 0.5%. Lauren's talk opens on 11,000 PRs in a month with a revert rate around 0.5%. Two teams, the same answer, and nearly the same number.
 
