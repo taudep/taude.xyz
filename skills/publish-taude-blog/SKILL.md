@@ -62,6 +62,29 @@ Obsidian vault, under:
    ```
    Report success/failure, not just "pushed."
 
+## SEO checklist for every post
+
+Search and social previews depend on frontmatter, so check these before publishing:
+
+- **`description:`** (required for published posts): a one-sentence summary for search results and link previews, about 120–155 characters, readable on its own. Never start it with "Prompted by…" or "This one's ai-slop…": those openers are what search engines show when it's missing.
+  `publish.sh` warns about any published post missing one.
+- **`slug:`**: short, lowercase, keyword-bearing (e.g. `stop-saying-software-factory-start-saying-lint-rule`).
+  If you change an already-published slug, add the old path under `aliases:`.
+- **`images:`** (optional): a 1200×630 cover such as `images: ["/images/posts/<file>.png"]` gives
+  that post its own link preview. Without it, the site default `/images/og-default.png` is used.
+- **Where AI-written posts go**: posts Claude drafts go in the vault's `ai-drafted/` folder,
+  tagged `ai-drafted`. `posts/` is for Todd's own writing. Both publish to `content/posts/`.
+- **Link to related posts** on taude.xyz where they fit (internal links help search engines and readers).
+- **Present outside articles as further reading or corroboration**, not as things Todd "saved" or "clipped".
+- **After a notable post**, share it where its audience is (the HN thread it came from, or a reply
+  to the author on X). Most early traffic comes from that, not search.
+
+Site-level SEO already in place (don't redo it): sitemap and robots.txt, canonical URLs, Open
+Graph/Twitter cards (`summary_large_image`), JSON-LD, RSS, a site `description` and default
+`images` in `hugo.toml`, and an `https://taude.xyz/` base URL hardcoded in the deploy workflow.
+The site sits behind Cloudflare's proxy, so GitHub Pages can't enforce HTTPS itself. Analytics
+are Cloudflare Web Analytics, injected by Cloudflare, with no script in the repo.
+
 ## Notes and gotchas
 
 - `content/`, not the vault, is what actually ships — if a file needs to

@@ -1,5 +1,6 @@
 ---
 title: "Built From Scratch: YC's Playbook for the AI-Native Company"
+description: "Two Y Combinator talks on building AI-native companies from the ground up, by Charlie Warren and Diana Hu, summarized together."
 date: 2026-12-06
 draft: false
 tags:

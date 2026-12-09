@@ -1,5 +1,6 @@
 ---
 title: Bend's Author Knew Formal Verification All Along
+description: "A viral teardown said Bend's creator didn't know formal verification existed. He'd built a verification language himself. What the HN thread got right."
 date: 2026-09-23
 draft: false
 tags:

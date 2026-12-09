@@ -1,5 +1,6 @@
 ---
 title: How Archivore Turns Browsing Into a Wiki
+description: "Archivore is a small CLI that captures the articles you read from browser history into an Obsidian vault, then into a self-updating LLM wiki."
 date: 2026-08-31T10:26:41-04:00
 draft: false
 tags:

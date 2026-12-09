@@ -1,5 +1,6 @@
 ---
 title: "Weekly Summary: Sep 12–18, 2026"
+description: "Fifteen picks from a week of reading: passkeys, AI-industry fights over who's taking from whom, and more."
 date: 2026-09-19
 draft: false
 tags:

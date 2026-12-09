@@ -1,5 +1,6 @@
 ---
 title: Skip Ollama, Run llama.cpp Directly on a Mac
+description: "Ollama is built on llama.cpp, and on a Mac you no longer need the wrapper. The case against Ollama and how to run llama.cpp directly."
 date: 2026-09-15
 draft: false
 tags:

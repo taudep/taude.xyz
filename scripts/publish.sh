@@ -60,6 +60,22 @@ OBSIDIAN_ROOT="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Todd's Obsidia
 uv run --no-config --script "$REPO_DIR/scripts/clean_obsidian_links.py" --vault "$OBSIDIAN_ROOT" \
   --images-dir static/images/posts "${TARGETS[@]}"
 
+# SEO: every published post should carry a `description:` (meta description
+# and link-preview text). Without one, Hugo falls back to the first
+# paragraph, which is often "Prompted by an HN thread..." boilerplate.
+missing_desc=()
+for f in content/posts/*.md; do
+  [ "$(basename "$f")" = "_index.md" ] && continue
+  fm="$(awk 'NR==1 && /^---$/ {in_fm=1; next} in_fm && /^---$/ {exit} in_fm {print}' "$f")"
+  grep -q '^draft: *true' <<<"$fm" && continue
+  grep -q '^description:' <<<"$fm" || missing_desc+=("$f")
+done
+if [ ${#missing_desc[@]} -gt 0 ]; then
+  echo
+  echo "warning: published posts with no description (add one, ~120-155 chars):" >&2
+  printf '  %s\n' "${missing_desc[@]}" >&2
+fi
+
 echo
 echo "Building site to verify..."
 rm -rf public resources

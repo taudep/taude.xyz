@@ -1,5 +1,6 @@
 ---
 title: AI Made Doing More Cheap, Not Finishing Easier
+description: "A recap of Orestis Ioannou's \"AI Promised Less Work. I Have Never Worked More\": why AI makes starting work cheap but finishing it no easier."
 date: 2026-10-30
 draft: false
 tags: ["ai-drafted", "ai-slop", "ai-lifestyle", "agents"]

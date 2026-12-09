@@ -1,5 +1,6 @@
 ---
 title: Pick a Model That Works and Stop There
+description: "New AI models ship every week. A Hacker News thread's case for picking one that works and switching only when it fails or the bill spikes."
 date: 2026-09-18
 draft: false
 tags:

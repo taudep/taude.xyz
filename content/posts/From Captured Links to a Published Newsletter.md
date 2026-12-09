@@ -1,5 +1,6 @@
 ---
 title: From Captured Links to a Published Newsletter
+description: "How a Claude Code skill turns a week of archivore-captured reading into a published weekly newsletter on this blog."
 date: 2026-10-30
 draft: false
 tags:

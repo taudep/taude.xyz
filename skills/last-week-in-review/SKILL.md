@@ -113,6 +113,7 @@ Front matter:
 ```yaml
 ---
 title: <Title>
+description: "<one-sentence summary of this issue's theme and picks>"
 date: <today, YYYY-MM-DD>
 draft: true
 tags:
@@ -120,6 +121,7 @@ tags:
   - weekly-roundup
 ---
 ```
+`description` is a one-sentence summary for search results and link previews, about 120–155 characters, readable on its own. Never start it with "Prompted by…" or "This one's ai-slop…": those openers are what search engines show when it's missing.
 `ai-drafted` triggers the "Drafted with Claude" banner and sorts the post
 into AI Notes rather than Posts; `weekly-roundup` is what groups roundups
 together at `/tags/weekly-roundup/`. Keep both. Always quote the title

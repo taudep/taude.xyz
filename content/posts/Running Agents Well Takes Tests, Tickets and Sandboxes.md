@@ -1,5 +1,6 @@
 ---
 title: Running Agents Well Takes Tests, Tickets and Sandboxes
+description: "Hacker News on Docker Agent: wiring agents together is easy; keeping them coherent, proving work is done and limiting damage is the hard part."
 date: 2026-10-11
 draft: false
 tags:

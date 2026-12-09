@@ -110,7 +110,8 @@ Same flow as the `publish-taude-blog` skill:
    `["ai-drafted"]` — keep that tag, and also add `ai-slop` (this
    skill's specific label for session recaps, per the About page's
    wording), so frontmatter reads `tags: ["ai-drafted", "ai-slop", ...]`
-   plus whatever topic tags fit.
+   plus whatever topic tags fit. Also add a `description:` field:
+   a one-sentence summary for search results and link previews, about 120–155 characters, readable on its own. Never start it with "Prompted by…" or "This one's ai-slop…": those openers are what search engines show when it's missing.
 2. `cd ~/dev/taude.xyz && ./scripts/publish.sh` to sync, clean up
    Obsidian-specific markdown, and build the site locally.
 3. Show the user what changed and get explicit go-ahead in chat before

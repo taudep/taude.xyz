@@ -1,5 +1,6 @@
 ---
 title: "Stop Saying \"Software Factory\", Start Saying \"Lint Rule\""
+description: "Lauren Tan (@poteto) on replacing \"software factory\" with concrete techniques: types, lint rules, tests, formal methods and runtime checks for AI agents."
 date: 2026-12-08
 draft: false
 tags:

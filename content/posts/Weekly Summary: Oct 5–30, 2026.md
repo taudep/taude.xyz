@@ -1,5 +1,6 @@
 ---
 title: "Weekly Summary: Oct 5–30, 2026"
+description: "Four weeks of reading on one theme: AI makes building cheap, and engineers, Cisco and Anthropic are working out what that does to the rest of the job."
 date: 2026-10-30
 draft: false
 tags:

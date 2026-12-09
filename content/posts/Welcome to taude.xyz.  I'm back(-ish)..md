@@ -1,5 +1,6 @@
 ---
 title: Welcome back, Taude.
+description: "Back to blogging after about 14 years: why AI-assisted tools made writing and side projects possible again alongside a manager's job."
 date: 2026-07-22
 draft: false
 tags:

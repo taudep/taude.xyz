@@ -1,5 +1,6 @@
 ---
 title: "Weekly Summary: Sep 22 – Oct 11, 2026"
+description: "Fifteen picks from three weeks: Git's break with its past, three corrections to AI hype, a surveillance fight in Missouri, and a wooden typewriter."
 date: 2026-10-11
 draft: false
 tags:

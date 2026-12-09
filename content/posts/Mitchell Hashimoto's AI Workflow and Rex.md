@@ -1,5 +1,6 @@
 ---
 title: "Mitchell Hashimoto's AI Workflow, and Why He Built Rex"
+description: "Mitchell Hashimoto on his AI coding workflow and why the Ghostty creator moved to Rex, summarized from his Show Me Your Stack interview."
 date: 2026-12-06
 draft: false
 tags:

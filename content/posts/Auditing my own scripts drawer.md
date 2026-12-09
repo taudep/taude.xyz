@@ -1,5 +1,6 @@
 ---
 title: Auditing my own scripts drawer
+description: "Asking Claude Code to read ~40 old scripts and write the index my ~/dev/tools/scripts folder never had, and what the audit turned up."
 date: 2026-09-03T17:53:00-04:00
 draft: false
 tags:

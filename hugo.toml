@@ -22,6 +22,10 @@ buildExpired = false
 [params]
   env = "production"
   subtitle = "Notes on AI and things I learn along the way"
+  # SEO: homepage/list meta description, and the fallback social-preview
+  # image (og:image / twitter:card) for any page without its own `images:`.
+  description = "Todd's notes on AI coding agents, harnesses, local LLMs and software engineering, plus weekly reading roundups."
+  images = ["/images/og-default.png"]
   defaultTheme = "auto"
   ShowReadingTime = true
   ShowShareButtons = false

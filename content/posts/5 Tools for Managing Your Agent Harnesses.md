@@ -1,5 +1,6 @@
 ---
 title: "Herding Coding Agents: 30 Tools, Sorted by the Job They Do"
+description: "About 30 tools for running several coding agents at once, sorted by job: dashboards, multiplexers, workspaces, remote access, multi-harness and cost."
 date: 2026-12-04
 draft: false
 tags:

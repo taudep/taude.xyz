@@ -1,5 +1,6 @@
 ---
 title: taude, the command centre for too much work
+description: "taude-bot: one place to track dozens of agent sessions, worktrees, PRs and browser tabs, built because I'd lost track of what was finished."
 date: 2026-11-11T09:55:00-05:00
 draft: false
 tags:

@@ -1,5 +1,6 @@
 ---
 title: 10 Claude Code Tips From a Year of Saved Articles
+description: "Ten Claude Code tips backed by numbers or a concrete mechanism: keep context small, tame subagents and usage limits, and make your setup do the work."
 date: 2026-12-03
 draft: false
 tags:

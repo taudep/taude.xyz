@@ -1,5 +1,6 @@
 ---
 title: Local Dev Secret Management with 1Password and Bitwarden
+description: "Keep local dev secrets in a password manager and inject them into your shell on demand, so tokens never sit in dotfiles or .env files."
 date: 2026-09-01
 original_date: 2026-09-01
 draft: false

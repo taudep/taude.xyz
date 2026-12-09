@@ -1,5 +1,6 @@
 ---
 title: The tool stack behind this blog
+description: "How taude.xyz is built: Hugo and PaperMod, written in Obsidian, synced by a script, and deployed to GitHub Pages with GitHub Actions."
 date: 2026-07-22T16:00:00+03:00
 draft: false
 tags:
