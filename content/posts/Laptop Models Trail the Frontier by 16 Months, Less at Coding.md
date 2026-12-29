@@ -1,6 +1,6 @@
 ---
-title: Laptop Models Trail the Frontier by 16 Months, Less at Coding
-description: "Epoch's 11-month lag for laptop-sized open models is an average; today's gap is about 16 months, and coding is the one area where they keep up."
+title: "Effective Local Coding on Laptop Models Takes More Loops and Better Agent Harnesses"
+description: "Laptop-sized open models trail the frontier by about 16 months overall, but only five to seven at coding, thanks to tuning for long agentic loops and better local harnesses."
 date: 2026-12-29
 slug: "laptop-models-gap"
 images: ["/images/posts/laptop-models-gap-cover.jpg"]
