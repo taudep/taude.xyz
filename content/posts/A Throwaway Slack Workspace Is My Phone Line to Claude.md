@@ -33,6 +33,12 @@ Three more decisions keep the exposure small:
 - **One listener.** It acts only on direct messages from my Slack member ID. It ignores other users, bots and message edits.
 - **Keychain secrets.** Both Slack tokens live in the macOS login Keychain, not in a file in the repo.
 
+## Why not just remote in?
+
+I could have skipped the bot. With Rex I can already connect to my Mac from my phone, open a Claude Code session and run the skill by hand. That works, but it means I start every post myself: find the thread, type the command, wait, review. I wanted as much automation and as little input as possible. taudebot does the reading and drafting unprompted and asks me for one thing: a decision.
+
+That decision is the point. I don't want a post on every thread I read, only on the topics I want to focus on and have indexed here. The bot proposes; I choose what gets published. Most mornings that takes a one-word reply. Some mornings the word is `skip`.
+
 ## How it fits together
 
 <pre class="mermaid">
