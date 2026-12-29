@@ -14,3 +14,7 @@ slug: "experiments"
 # Brainflick
 
 [Brainflick flashcards](/brainflick/) is a flashcard app shaped like a feed. Each card is a prompt, often with a code snippet: tap it to flip it, mark **Got it** or **Didn't**, and scroll on to the next. Cards you missed come back first. Decks are plain markdown files, so an LLM can write them and git can version them. It installs to your phone's home screen and works offline.
+
+# taudebot
+
+[taudebot](/posts/taudebot-slack-phone-line-to-claude/) is a Slack bot that lets me run Claude from my phone. Every morning it picks a Hacker News thread from what I read the day before, writes a draft post with cover art, and messages me. I reply with changes, or `publish`, and the post goes live. It talks to me through a throwaway Slack workspace instead of iMessage, so the agent never gets near my personal messages, and Claude never touches git: the publishing step is plain Python.
